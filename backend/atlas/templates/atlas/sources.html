@@ -1,0 +1,35 @@
+{% extends "atlas/base.html" %}
+
+{% block title %}Sources - How Data Centers Work{% endblock %}
+
+{% block content %}
+      <section aria-labelledby="sources-title">
+        <h2 id="sources-title">Where the data comes from</h2>
+        <ul class="sources-list">
+          <li><strong>Data centers:</strong> <a href="https://github.com/kiankyars/datacenter-atlas">Data Center Atlas</a>, CC BY 4.0. Some locations are © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL) or Geoscience Australia (CC BY 4.0), including G-NAF © Geoscape Australia.</li>
+          <li><strong>Base map:</strong> <a href="https://openfreemap.org">OpenFreeMap</a>, © OpenMapTiles, data from OpenStreetMap.</li>
+          <li><strong>Grid areas:</strong> built from <a href="https://www.naturalearthdata.com">Natural Earth</a> borders.</li>
+          <li><strong>Power lines:</strong> HIFLD for the US, OpenStreetMap contributors for the UK and Australia.</li>
+          <li><strong>News:</strong> <a href="https://www.gdeltproject.org">GDELT Project</a>.</li>
+          <li><strong>Rules:</strong> written for this site, each with a link to its source.{% if rules_checked %} Last checked {{ rules_checked|date:"M j, Y" }}.{% endif %}</li>
+        </ul>
+      </section>
+      <section aria-labelledby="counts-title">
+        <h2 id="counts-title">Projects on the map</h2>
+        <table>
+          <thead>
+            <tr><th scope="col">Country</th><th scope="col">Projects</th></tr>
+          </thead>
+          <tbody>
+            {% for country, count in counts %}
+            <tr><th scope="row">{{ country }}</th><td>{{ count }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <p class="note">These are documented projects, not a full count of each country's data centers.</p>
+      </section>
+      <section aria-labelledby="notice-title">
+        <h2 id="notice-title">City of Chicago notice</h2>
+        <p class="note">This site provides applications using data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago. The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one's own risk.</p>
+      </section>
+{% endblock %}

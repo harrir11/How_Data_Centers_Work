@@ -1,0 +1,45 @@
+@use "../utils/variables" as *;
+
+body {
+  font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.1;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 1.6rem;
+}
+
+h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+p {
+  margin: 0 0 8px;
+}
+
+dl {
+  margin: 8px 0;
+}
+
+dt {
+  color: $muted;
+  font-size: 0.875rem;
+}
+
+dd {
+  margin: 0 0 8px;
+}
+
+.note {
+  color: $muted;
+  font-size: 0.875rem;
+}

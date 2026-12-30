@@ -1,0 +1,27 @@
+{% load django_vite %}<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="What powers data centers in the US, UK and Australia, and how to make them greener.">
+    <title>{% block title %}How Data Centers Work{% endblock %}</title>
+    {% vite_hmr_client %}
+    <link rel="stylesheet" href="{% vite_asset_url 'src/sass/styles.scss' %}">
+    {% block scripts %}{% endblock %}
+  </head>
+  <body>
+    <header class="page-header">
+      <h1><a class="page-title" href="{% url 'home' %}">How Data Centers Work</a></h1>
+      <p class="page-tagline">What powers data centers in the US, UK and Australia, and how to make them greener.</p>
+      <nav class="page-nav" aria-label="Main">
+        <a href="{% url 'home' %}#map">Map</a>
+        <a href="{% url 'home' %}#rules">Rules</a>
+        <a href="{% url 'home' %}#news">News</a>
+        <a href="{% url 'sources' %}">Sources</a>
+      </nav>
+    </header>
+    <main class="page-main">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+@use "../utils/mixins" as *;
+@use "../utils/variables" as *;
+
+.MapView {
+  position: relative;
+  height: 600px;
+  border: 1px solid $line;
+
+  @include narrow {
+    height: 420px;
+  }
+}
+
+.MapView-canvas {
+  height: 100%;
+}
+
+.MapView-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+}
+
+// MapLibre's own controls are dark text on white.
+.MapView .maplibregl-ctrl,
+.MapView .maplibregl-ctrl a {
+  color: #222;
+}
+
+.MapView .maplibregl-ctrl button {
+  border-radius: 0;
+}

@@ -1,0 +1,16 @@
+@use "../utils/variables" as *;
+
+.NewsSection-list {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.NewsSection-item {
+  padding: 12px 0;
+  border-top: 1px solid $line;
+}
+
+.NewsSection-outlet {
+  display: block;
+}
