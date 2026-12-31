@@ -24,7 +24,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Local development works with no setup. To deploy, set DJANGO_DEBUG=0,
 # DJANGO_SECRET_KEY and DJANGO_ALLOWED_HOSTS as environment variables.
-DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
+# Vercel sets VERCEL_ENV, so debug mode is off there unless you ask for it.
+ON_VERCEL = os.environ.get("VERCEL_ENV") in ("production", "preview")
+DEBUG = os.environ.get("DJANGO_DEBUG", "0" if ON_VERCEL else "1") == "1"
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
 if not SECRET_KEY:
@@ -33,6 +35,17 @@ if not SECRET_KEY:
     SECRET_KEY = "local-development-only"
 
 ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",") if h]
+
+if ON_VERCEL:
+    ALLOWED_HOSTS += ["how-data-centers-work.site", "www.how-data-centers-work.site"]
+    # The addresses Vercel gives each deployment. Add any others with DJANGO_ALLOWED_HOSTS.
+    for name in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+        if host := os.environ.get(name):
+            ALLOWED_HOSTS.append(host)
+    # Vercel handles HTTPS and passes requests on with this header.
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
 
 # Application definition
@@ -124,11 +137,12 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# React is built into frontend/dist. That folder doesn't exist until the first build.
-FRONTEND_DIST = BASE_DIR.parent / "frontend" / "dist"
+# React is built into frontend/dist/static. That folder doesn't exist until the first build.
+# On Vercel the frontend service serves these files instead.
+FRONTEND_DIST = BASE_DIR.parent / "frontend" / "dist" / "static"
 STATICFILES_DIRS = [FRONTEND_DIST] if FRONTEND_DIST.exists() else []
 
 # While developing, load scripts and styles from Vite so edits show up right away.
@@ -136,7 +150,11 @@ STATICFILES_DIRS = [FRONTEND_DIST] if FRONTEND_DIST.exists() else []
 DJANGO_VITE = {
     "default": {
         "dev_mode": os.environ.get("DJANGO_VITE_DEV", "1" if DEBUG else "0") == "1",
-        "manifest_path": FRONTEND_DIST / "manifest.json",
+        # Set DEV_ASSET_PORT=3000 for "vercel dev", which puts everything on one port.
+        "dev_server_port": int(os.environ.get("DEV_ASSET_PORT", "5173")),
+        # A copy of Vite's manifest, because Vercel builds Django and React separately.
+        # Refresh it with "npm run manifest" in frontend.
+        "manifest_path": BASE_DIR / "vite-manifest.json",
     }
 }
 

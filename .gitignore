@@ -10,4 +10,8 @@ staticfiles/
 node_modules/
 dist/
 
+# Vercel
+.vercel/
+.env*.local
+
 .DS_Store

@@ -44,6 +44,30 @@ Then open http://127.0.0.1:8000. Keep both running. Django serves the pages, and
 
 To try the built version instead, run `npm run build` in `frontend`, then start Django with `DJANGO_VITE_DEV=0 python manage.py runserver`.
 
+## Deploy to Vercel
+
+`vercel.json` sets up one Vercel project with two services:
+
+| Path | Service |
+| --- | --- |
+| `/static/admin/` | `backend` (Django) |
+| `/static/` | `frontend` (Vite) |
+| Everything else, including `/api/` | `backend` (Django) |
+
+Before the first deploy, set `DJANGO_SECRET_KEY` to a long random value in the Vercel project's environment variables, for both Production and Preview. The build fails without it.
+
+The site's domain is `how-data-centers-work.site`. Add it to the Vercel project under Settings > Domains, then set the DNS records Vercel shows you. Django already accepts it, with or without `www`. To use another domain, list it in `DJANGO_ALLOWED_HOSTS`, with commas between names.
+
+Each build makes a new SQLite database from the seed files. It is read-only once deployed, so the live site has no news or power lines and you can't sign in to `/admin`.
+
+Django finds the built files through `backend/vite-manifest.json`. If you add an entry file or lazy-loaded code to the frontend, run `npm run manifest` in `frontend` and commit the result.
+
+To run both services together with the [Vercel CLI](https://vercel.com/docs/cli) and [uv](https://docs.astral.sh/uv/), first do the Django setup above, then run this from the main folder with the virtual environment active:
+
+```
+DEV_ASSET_PORT=3000 vercel dev --local
+```
+
 ## Update the data
 
 `load_seed` fills in the data centers, grids and rules without going online. Power lines and news have to be downloaded. Run these in `backend` with the virtual environment active. None of them needs a key or an account.

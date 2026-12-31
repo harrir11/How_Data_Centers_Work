@@ -1,0 +1,31 @@
+{
+  "src/main.tsx": {
+    "file": "assets/main.js",
+    "name": "main",
+    "src": "src/main.tsx",
+    "isEntry": true,
+    "css": [
+      "assets/main.css"
+    ],
+    "assets": [
+      "assets/maplibre-gl-worker-nLUNR9hF.js"
+    ]
+  },
+  "src/sass/styles.scss": {
+    "file": "assets/styles.css",
+    "name": "styles",
+    "names": [
+      "styles.css"
+    ],
+    "src": "src/sass/styles.scss",
+    "isEntry": true
+  },
+  "_worker_assets/maplibre-gl-worker-nLUNR9hF.js": {
+    "src": "node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs",
+    "file": "assets/maplibre-gl-worker-nLUNR9hF.js",
+    "isWorkerEntry": true,
+    "name": "maplibre-gl-worker",
+    "isDynamicEntry": false,
+    "isWorker": true
+  }
+}
