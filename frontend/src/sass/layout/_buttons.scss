@@ -1,0 +1,27 @@
+@use "../utils/variables" as *;
+
+button {
+  padding: 6px 14px;
+  border: 1px solid $line;
+  border-radius: 4px;
+  background: transparent;
+  color: $fg;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: $fg;
+}
+
+button[aria-pressed="true"] {
+  background: $fg;
+  color: $bg;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}

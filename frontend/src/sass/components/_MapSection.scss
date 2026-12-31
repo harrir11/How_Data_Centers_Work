@@ -1,0 +1,73 @@
+@use "../utils/mixins" as *;
+@use "../utils/variables" as *;
+
+.MapSection-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  margin-bottom: 16px;
+
+  @include narrow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.MapSection-panel fieldset {
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+.MapSection-panel legend {
+  padding: 0 0 4px;
+  font-weight: 600;
+}
+
+.MapSection-panel label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.MapSection-panel input {
+  accent-color: $accent;
+}
+
+.MapSection-count {
+  margin-left: auto;
+  color: $muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.MapSection-dot {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.MapSection-dot--operating {
+  background: $green;
+}
+
+.MapSection-dot--construction {
+  background: $orange;
+}
+
+.MapSection-dot--planned {
+  border: 2px solid $blue;
+}
+
+.MapSection-dot--stopped {
+  background: $gray;
+}
+
+.MapSection-details {
+  padding-top: 16px;
+  border-top: 1px solid $line;
+}
+
+.MapSection-status::first-letter {
+  text-transform: uppercase;
+}

@@ -1,0 +1,19 @@
+@use "../utils/variables" as *;
+
+table {
+  width: 100%;
+  margin-bottom: 16px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 16px 16px 16px 0;
+  border-top: 1px solid $line;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  border-top: 0;
+}

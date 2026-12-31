@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "backend": {
+      "root": "backend",
+      "framework": "django",
+      "buildCommand": "python manage.py migrate --noinput && python manage.py load_seed"
+    },
+    "frontend": {
+      "root": "frontend",
+      "framework": "vite"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/static/admin/(.*)",
+      "destination": { "service": "backend" }
+    },
+    {
+      "source": "/static/(.*)",
+      "destination": { "service": "frontend" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "backend" }
+    }
+  ]
+}

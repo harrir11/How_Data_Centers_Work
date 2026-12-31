@@ -1,0 +1,12 @@
+{% extends "atlas/base.html" %}
+{% load django_vite %}
+
+{% block scripts %}
+    {% vite_react_refresh %}
+    {% vite_asset "src/main.tsx" %}
+{% endblock %}
+
+{% block content %}
+      <div id="root"></div>
+      <noscript>The map, rules and news need JavaScript to load.</noscript>
+{% endblock %}

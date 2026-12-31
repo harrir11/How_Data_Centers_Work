@@ -1,0 +1,71 @@
+@use "../utils/mixins" as *;
+@use "../utils/variables" as *;
+
+.RegulationSection-table {
+  table-layout: fixed;
+}
+
+.RegulationSection-table th:first-child {
+  width: 15%;
+}
+
+.RegulationSection-rule + .RegulationSection-rule {
+  margin-top: 24px;
+}
+
+.RegulationSection-status {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.RegulationSection-status--in_force {
+  color: $green;
+}
+
+.RegulationSection-status--passed,
+.RegulationSection-status--proposed {
+  color: $orange;
+}
+
+.RegulationSection-status--voluntary,
+.RegulationSection-status--policy {
+  color: $blue;
+}
+
+.RegulationSection-status--blocked {
+  color: $muted;
+}
+
+// On phones, stack the table: one topic at a time, then each country.
+@include narrow {
+  .RegulationSection-table thead {
+    display: none;
+  }
+
+  .RegulationSection-table,
+  .RegulationSection-table tbody,
+  .RegulationSection-table tr,
+  .RegulationSection-table th,
+  .RegulationSection-table td {
+    display: block;
+    width: auto;
+  }
+
+  .RegulationSection-table th:first-child {
+    width: auto;
+    padding-bottom: 0;
+    font-size: 1.2rem;
+  }
+
+  .RegulationSection-table td {
+    padding-bottom: 8px;
+    border-top: 0;
+  }
+
+  .RegulationSection-cell::before {
+    content: attr(data-country);
+    display: block;
+    margin-bottom: 8px;
+    color: $muted;
+  }
+}

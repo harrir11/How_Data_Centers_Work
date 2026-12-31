@@ -1,0 +1,8 @@
+@use "variables" as *;
+
+// Styles for phones and small windows.
+@mixin narrow {
+  @media (max-width: $narrow) {
+    @content;
+  }
+}
