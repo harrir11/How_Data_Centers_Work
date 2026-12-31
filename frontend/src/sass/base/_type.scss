@@ -1,8 +1,14 @@
 @use "../utils/variables" as *;
 
 body {
-  font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Saira", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Science Gothic", "Saira", system-ui, sans-serif;
 }
 
 h1 {
